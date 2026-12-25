@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>20XX - No Health Damage</title>
+<style>
+:root{color-scheme:light}body{margin:0 auto;padding:32px 6% 60px;max-width:760px;background:#ffffff;color:#273647;font:16px/1.6 "Segoe UI",sans-serif}
+h1,h2{line-height:1.2;color:#152539}h1{border-top:4px solid #00766e;padding-top:24px;margin-bottom:0;font-size:clamp(26px,5vw,39px)}
+h1+p{margin-top:8px;color:#536476}h2{font-size:21px;margin:32px 0 12px;border-bottom:1px solid #d3dde5;padding-bottom:8px}
+a,code{color:#00675f}code{font:0.94em/1.55 Consolas,monospace;overflow-wrap:anywhere}
+pre{background:#f2f6f8;border-left:3px solid #00766e;padding:15px 20px}li{margin-bottom:7px}
+@media print{body,pre{background:white}body,h1,h2,a,code,h1+p{color:black}}
+</style></head><body><main>
+<h1>20XX - No Health Damage</h1>
+<p>by <strong>eqagunn</strong> - v1.0.0 (2026-12-25)</p>
+<h2>Description</h2>
+<p>Prevents incoming hits from reducing player health in 20XX. Enemies still take damage and healing works normally. It does not refill missing health. Scripted deaths and health costs handled elsewhere may still apply. You can also skip the opening title prompt and movie.</p>
+<h2>Installation</h2>
+<ol>
+<li>Close the game and open the folder containing <code>20XX.exe</code>.</li>
+<li>If you already have a working x86 ASI loader, keep it. Otherwise, download <a href="https://github.com/ThirteenAG/Ultimate-ASI-Loader/releases">Ultimate ASI Loader x86</a> separately and place it beside the executable as <code>dinput8.dll</code>. Avoid overwriting an existing DLL.</li>
+<li>Copy <code>20XXNoHealthDamage.asi</code> and <code>20XXNoHealthDamage.ini</code> from the Windows release into the same folder.</li>
+<li>Launch the game. The patch is enabled by default.</li>
+</ol>
+<h2>Configuration</h2>
+<p>Edit <code>20XXNoHealthDamage.ini</code> and restart the game. If the INI is missing, the plugin creates it with the following defaults when the folder is writable.</p>
+<pre><code class="language-ini">[Patches]
+NoHealthDamage=true
+SkipIntro=false
+
+[Misc]
+LogFile=false
+</code></pre>
+<ul>
+<li><strong>NoHealthDamage</strong> — Set to <code>false</code> to restore normal damage.</li>
+<li><strong>SkipIntro</strong> — Set to <code>true</code> to skip the title prompt and intro movie. The loading screen stays visible through the original fade into the main menu. Later cutscenes are unchanged.</li>
+<li><strong>LogFile</strong> — Set to <code>true</code> to write the settings and patch results to <code>20XXNoHealthDamage.log</code> beside the ASI. Each logged launch replaces the previous log.</li>
+</ul>
+<h2>Compatibility</h2>
+<p>For offline play on Windows x86. The plugin scans the running game for each enabled patch. A missing or ambiguous match disables the affected patch. <code>SkipIntro</code> also checks the renderer layout and requires the checked 20XX build (PE timestamp <code>0x625B4EC5</code>, image size <code>0x047FB000</code>). The executable on disk stays unchanged.</p>
+<p>The checked executable imports <code>dinput8.dll</code>, <code>xinput1_3.dll</code> and <code>d3d9.dll</code>. These are potential loader names. Use only one.</p>
+<h2>Uninstallation</h2>
+<p>Close the game and remove <code>20XXNoHealthDamage.asi</code>, <code>20XXNoHealthDamage.ini</code> and the optional log. Keep the loader if other plugins use it.</p>
+<h2>Credits</h2>
+<p><a href="https://github.com/ThirteenAG/Ultimate-ASI-Loader">Ultimate ASI Loader</a> by ThirteenAG is available separately.</p>
+<h2>License</h2>
+<p>MIT License. See the included <a href="LICENSE">LICENSE</a> file.</p>
+</main></body></html>
